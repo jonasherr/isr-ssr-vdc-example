@@ -1,103 +1,172 @@
-import Image from "next/image";
+import Link from "next/link";
+import { TOP_10_PRODUCT_IDS } from "@/lib/products";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  // Sample products to display
+  const top10Products = TOP_10_PRODUCT_IDS; // All 10
+  const nonTop10Samples = ["11", "15", "20", "25"];
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <div className="min-h-screen p-8 font-sans">
+      <div className="max-w-6xl mx-auto">
+        <header className="mb-12">
+          <h1 className="text-5xl font-bold mb-4">
+            ISR & SSR Demo with Vercel Runtime Cache API
+          </h1>
+          <p className="text-xl text-gray-600 dark:text-gray-400">
+            Demonstrating Incremental Static Regeneration and Server-Side
+            Rendering with on-demand revalidation using DummyJSON API
+          </p>
+        </header>
+
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
+          {/* Top 10 Products (ISR) */}
+          <section className="bg-green-50 dark:bg-green-950 rounded-lg p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <h2 className="text-2xl font-bold">Top 10 Products</h2>
+              <span className="px-2 py-1 bg-green-600 text-white text-xs font-semibold rounded">
+                ISR
+              </span>
+            </div>
+            <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">
+              Prerendered at build time with{" "}
+              <code className="bg-gray-200 dark:bg-gray-800 px-1 rounded">
+                generateStaticParams()
+              </code>
+              . Revalidated on-demand only.
+            </p>
+            <ul className="space-y-2">
+              {top10Products.map((id) => (
+                <li key={id}>
+                  <Link
+                    href={`/products/${id}`}
+                    className="text-blue-600 hover:underline font-medium"
+                  >
+                    Product {id}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Other Products (SSR with Runtime Cache) */}
+          <section className="bg-blue-50 dark:bg-blue-950 rounded-lg p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <h2 className="text-2xl font-bold">Other Products</h2>
+              <span className="px-2 py-1 bg-blue-600 text-white text-xs font-semibold rounded">
+                SSR + Runtime Cache
+              </span>
+            </div>
+            <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">
+              Rendered on-demand and cached using Vercel Runtime Cache API (
+              <code className="bg-gray-200 dark:bg-gray-800 px-1 rounded">
+                @vercel/functions
+              </code>
+              ). Revalidated on-demand only.
+            </p>
+            <ul className="space-y-2">
+              {nonTop10Samples.map((id) => (
+                <li key={id}>
+                  <Link
+                    href={`/products/${id}`}
+                    className="text-blue-600 hover:underline font-medium"
+                  >
+                    Product {id}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Revalidation Info */}
+        <section className="bg-gray-50 dark:bg-gray-900 rounded-lg p-6 mb-8">
+          <h2 className="text-2xl font-bold mb-4">On-Demand Revalidation</h2>
+          <p className="mb-4 text-gray-700 dark:text-gray-300">
+            Both caching strategies support on-demand revalidation via the API
+            endpoint:
+          </p>
+          <div className="bg-white dark:bg-gray-800 rounded p-4 font-mono text-sm mb-4">
+            <p className="mb-2">GET /api/revalidate?id=1</p>
+            <p>POST /api/revalidate (body: {`{ "id": "1" }`})</p>
+          </div>
+          <ul className="list-disc list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300">
+            <li>
+              <strong>Top 10 products (1-10):</strong> Uses{" "}
+              <code className="bg-gray-200 dark:bg-gray-800 px-1 rounded">
+                revalidatePath()
+              </code>{" "}
+              to regenerate the static page
+            </li>
+            <li>
+              <strong>Other products (11+):</strong> Uses{" "}
+              <code className="bg-gray-200 dark:bg-gray-800 px-1 rounded">
+                cache.expireTag()
+              </code>{" "}
+              from{" "}
+              <code className="bg-gray-200 dark:bg-gray-800 px-1 rounded">
+                @vercel/functions
+              </code>{" "}
+              to purge the Runtime Cache entry
+            </li>
+          </ul>
+        </section>
+
+        {/* Architecture Overview */}
+        <section className="bg-gray-50 dark:bg-gray-900 rounded-lg p-6">
+          <h2 className="text-2xl font-bold mb-4">Architecture Overview</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <h3 className="font-semibold mb-2 text-green-700 dark:text-green-400">
+                ISR (Top 10)
+              </h3>
+              <ul className="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                <li>• Prerendered at build time</li>
+                <li>• Static HTML served from CDN</li>
+                <li>• No time-based revalidation</li>
+                <li>• On-demand revalidation only</li>
+                <li>• Best for popular content</li>
+                <li>• Uses Next.js ISR</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-2 text-blue-700 dark:text-blue-400">
+                SSR + Runtime Cache (Others)
+              </h3>
+              <ul className="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                <li>• Rendered on first request</li>
+                <li>• Cached with Vercel Runtime Cache API</li>
+                <li>• Tagged for invalidation</li>
+                <li>• No time-based revalidation</li>
+                <li>
+                  • On-demand revalidation via{" "}
+                  <code className="text-xs bg-gray-200 dark:bg-gray-800 px-1 rounded">
+                    cache.expireTag()
+                  </code>
+                </li>
+                <li>• Best for long-tail content</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Data Source */}
+        <section className="bg-gray-50 dark:bg-gray-900 rounded-lg p-6 mt-8">
+          <h2 className="text-2xl font-bold mb-4">Data Source</h2>
+          <p className="text-gray-700 dark:text-gray-300">
+            Product data is fetched from{" "}
+            <a
+              href="https://dummyjson.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 hover:underline"
+            >
+              DummyJSON API
+            </a>{" "}
+            - a free fake REST API for testing and prototyping.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }
